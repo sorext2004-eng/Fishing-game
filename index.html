@@ -1,1 +1,65 @@
-<!-- Fishing Game -->
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d16">
+<title>Fishing Forever — Build 0.2</title>
+<style>
+:root{--bg:#080d16;--panel:#111b2b;--panel2:#17243a;--line:#263955;--text:#eaf3ff;--muted:#91a5c1;--cyan:#43e6dc;--blue:#4c91ff;--gold:#ffd166;--pink:#d58cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3450 0%,var(--bg) 55%);color:var(--text);font:15px system-ui,-apple-system,sans-serif;min-height:100vh}
+header{padding:22px 18px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font-size:22px;margin:0;letter-spacing:1px}small,.muted{color:var(--muted)}.tag{font-size:11px;color:var(--cyan);border:1px solid #286d76;padding:4px 8px;border-radius:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px 12px}.stat,.panel{background:linear-gradient(145deg,#15243a,#0e1726);border:1px solid var(--line);border-radius:16px}.stat{padding:11px 10px}.stat b{display:block;font-size:18px}.stat span{font-size:11px;color:var(--muted)}
+main{padding:0 14px 100px}.pond{position:relative;overflow:hidden;border-radius:20px;border:1px solid #285a77;background:linear-gradient(180deg,#183e5b,#0c7890 48%,#07364d);height:225px;display:flex;align-items:center;justify-content:center;flex-direction:column;margin-bottom:12px;box-shadow:0 12px 40px #0006}.pond:before,.pond:after{content:"";position:absolute;width:180%;height:70px;border:1px solid #8eeaff33;border-radius:50%;left:-40%;top:35px;transform:rotate(-8deg);animation:wave 7s linear infinite}.pond:after{top:100px;animation-delay:-3s}@keyframes wave{to{transform:translateX(30px) rotate(-8deg)}}.fishbig{font-size:64px;filter:drop-shadow(0 7px 8px #0018);z-index:1}.pond p{z-index:1;margin:4px;color:#d7f8ff}.pond button{z-index:1;margin-top:8px}
+button{border:0;border-radius:12px;padding:12px 15px;background:linear-gradient(135deg,#35d9d0,#2a91d8);color:#06121c;font-weight:800;font-size:14px;cursor:pointer}button:disabled{opacity:.4}.secondary{background:#223650;color:var(--text);border:1px solid #385372}.danger{background:#573149;color:#ffe5f1}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.tabs button{padding:11px 4px;font-size:12px}.tabs button.active{outline:2px solid var(--cyan);background:#173e4b;color:#bffff9}.panel{padding:14px;margin:10px 0}.panel h2{font-size:16px;margin:0 0 10px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #263955}.row:last-child{border:0}.row .info{min-width:0}.row b{display:block}.row small{display:block;margin-top:3px}.row button{white-space:nowrap;padding:9px 11px}.fishlist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.fishcard{background:#0c1726;border:1px solid var(--line);border-radius:13px;padding:10px}.fishcard .emoji{font-size:28px}.fishcard b{display:block}.rarity{font-size:11px;color:var(--gold)}.hidden{display:none}.notice{min-height:24px;text-align:center;color:var(--cyan);font-size:13px;padding:6px}.bar{height:7px;background:#263955;border-radius:10px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));width:0}.footer{text-align:center;color:#657d9c;font-size:11px;padding:15px}
+</style>
+</head>
+<body>
+<header><div><h1>🎣 FISHING FOREVER</h1><small>Thế giới câu cá bất tận</small></div><span class="tag">BUILD 0.2</span></header>
+<section class="stats">
+ <div class="stat"><span>💰 VÀNG</span><b id="gold">0</b></div>
+ <div class="stat"><span>🎣 SỨC MẠNH</span><b id="power">1</b></div>
+ <div class="stat"><span>🐟 ĐÃ BẮT</span><b id="caught">0</b></div>
+</section>
+<main>
+ <section class="pond"><div class="fishbig" id="pondFish">🐟</div><p id="pondText">Mặt hồ đang gợn sóng...</p><button id="cast">🎣 THẢ CÂU</button></section>
+ <div class="notice" id="notice">Chạm “Thả câu” để bắt đầu hành trình!</div>
+ <nav class="tabs">
+  <button class="active" data-tab="home">Câu cá</button><button data-tab="bag">Túi cá</button><button data-tab="shop">Nâng cấp</button><button data-tab="tank">Hồ cá</button>
+ </nav>
+ <section id="home" class="tab">
+  <div class="panel"><h2>📘 Nhật ký hành trình</h2><div class="row"><div class="info"><b>Ngư dân tập sự</b><small>Bắt 10 con cá bất kỳ</small><div class="bar"><i id="missionBar"></i></div></div><b id="missionCount">0/10</b></div><div class="row"><div class="info"><b>Thợ săn cá hiếm</b><small>Bắt 2 cá hiếm trở lên</small></div><b id="rareCount">0/2</b></div><button class="secondary" id="claim" disabled>Nhận thưởng nhiệm vụ · 150 vàng</button></div>
+  <div class="panel"><h2>🌊 Khu vực câu cá</h2><p class="muted">Hồ Khởi Đầu · Cá phổ biến và cá hiếm. Nâng cấp trang bị để tăng cơ hội gặp cá quý.</p></div>
+ </section>
+ <section id="bag" class="tab hidden"><div class="panel"><h2>🎒 Túi cá</h2><div class="row"><span id="bagSummary" class="muted">Chưa có cá</span><button id="sell">Bán toàn bộ cá</button></div><div class="fishlist" id="fishList"></div></div></section>
+ <section id="shop" class="tab hidden"><div class="panel"><h2>⚙️ Cửa hàng nâng cấp</h2><div id="upgrades"></div></div></section>
+ <section id="tank" class="tab hidden"><div class="panel"><h2>🏡 Hồ cá cảnh</h2><p class="muted">Giữ lại cá yêu thích để trưng bày. Cá trong hồ không bị bán khi bán toàn bộ túi cá.</p><div id="tankList" class="fishlist"></div></div></section>
+ <div class="footer">FISHING FOREVER · Tiến trình được lưu tự động trên thiết bị này.</div>
+</main>
+<script>
+const species=[
+ {n:"Cá rô",e:"🐟",r:0,v:8,w:42},{n:"Cá chép",e:"🐠",r:0,v:12,w:30},{n:"Cá trê",e:"🐡",r:1,v:28,w:16},{n:"Cá koi",e:"🎏",r:2,v:65,w:8},{n:"Cá kiếm",e:"🗡️",r:3,v:150,w:3},{n:"Cá rồng",e:"🐉",r:4,v:400,w:1}
+];
+const rarities=["Phổ biến","Không phổ biến","Hiếm","Sử thi","Huyền thoại"];
+const costs=[70,160,350,700,1300];
+let state=JSON.parse(localStorage.getItem("ff02")||"null")||{gold:80,power:1,rod:0,bait:0,hook:0,caught:0,rare:0,bag:[],tank:[],claimed:false};
+const $=id=>document.getElementById(id);const save=()=>{localStorage.setItem("ff02",JSON.stringify(state));render()};
+function say(t){$("notice").textContent=t}
+function totalPower(){return 1+state.rod+state.bait+state.hook}
+function pickFish(){let bonus=Math.min(.55,(totalPower()-1)*.035);let pool=species.map((s,i)=>({...s,w:s.w*(i>=2?1+bonus*2:1-bonus*.5)}));let sum=pool.reduce((a,s)=>a+s.w,0),x=Math.random()*sum;for(let s of pool){x-=s.w;if(x<=0)return s}return pool[0]}
+$("cast").onclick=()=>{let f=pickFish();state.bag.push(f);state.caught++;if(f.r>=2)state.rare++;state.gold+=Math.floor(Math.random()*5);$("pondFish").textContent=f.e;$("pondText").textContent="Bạn câu được: "+f.n+"!";say("🎉 "+f.n+" · "+rarities[f.r]+" · Giá bán "+f.v+" vàng");save()};
+$("sell").onclick=()=>{if(!state.bag.length){say("Túi cá đang trống!");return}let value=state.bag.reduce((a,f)=>a+f.v,0);state.gold+=value;let count=state.bag.length;state.bag=[];say("Đã bán "+count+" con cá, nhận "+value+" vàng.");save()};
+$("claim").onclick=()=>{if(state.claimed||state.caught<10)return;state.claimed=true;state.gold+=150;say("🎁 Nhận 150 vàng nhiệm vụ!");save()};
+const upg=[["rod","Cần câu","Tăng sức mạnh câu cá"],["bait","Mồi câu","Tăng cơ hội gặp cá quý"],["hook","Lưỡi câu","Tăng hiệu quả trang bị"]];
+function putTank(i){if(state.tank.length>=12){say("Hồ cá đã đầy (12 con)!");return}let f=state.bag.splice(i,1)[0];state.tank.push(f);say("Đã thả "+f.n+" vào hồ cá cảnh.");save()}
+function upgradeCost(k){return costs[state[k]]||999999}
+function buy(k){let c=upgradeCost(k);if(state[k]>=5||state.gold<c)return;state.gold-=c;state[k]++;say("Nâng cấp thành công!");save()}
+function render(){ $("gold").textContent=state.gold.toLocaleString("vi-VN");$("power").textContent=totalPower();$("caught").textContent=state.caught;$("missionCount").textContent=Math.min(10,state.caught)+"/10";$("missionBar").style.width=Math.min(100,state.caught*10)+"%";$("rareCount").textContent=Math.min(2,state.rare)+"/2";$("claim").disabled=state.caught<10||state.claimed;$("claim").textContent=state.claimed?"Đã nhận thưởng":"Nhận thưởng nhiệm vụ · 150 vàng";
+$("bagSummary").textContent=state.bag.length+" con cá trong túi";$("fishList").innerHTML=state.bag.map((f,i)=>`<div class="fishcard"><div class="emoji">${f.e}</div><b>${f.n}</b><span class="rarity">${rarities[f.r]}</span><small>Giá: ${f.v} vàng</small><button class="secondary" style="margin-top:8px;padding:7px;width:100%" onclick="putTank(${i})">Thả vào hồ</button></div>`).join("")||'<p class="muted">Chưa câu được cá nào.</p>';
+$("upgrades").innerHTML=upg.map(([k,n,d])=>{let c=upgradeCost(k),lv=state[k];return `<div class="row"><div class="info"><b>${n} · Cấp ${lv}/5</b><small>${d}</small></div><button ${lv>=5||state.gold<c?"disabled":""} onclick="buy('${k}')">${lv>=5?"Tối đa":c+" vàng"}</button></div>`}).join("");
+$("tankList").innerHTML=state.tank.map((f,i)=>`<div class="fishcard"><div class="emoji">${f.e}</div><b>${f.n}</b><span class="rarity">${rarities[f.r]}</span><button class="secondary" style="margin-top:8px;padding:7px;width:100%" onclick="takeTank(${i})">Thu về túi</button></div>`).join("")||'<p class="muted">Hồ cá đang trống. Hãy thả cá từ Túi cá vào đây.</p>'}
+function takeTank(i){state.bag.push(state.tank.splice(i,1)[0]);say("Đã đưa cá về túi.");save()}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab))});
+render();
+</script>
+</body></html>
